@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rita's Cakes & More | Charity Outreach</title>
+  <meta name="description" content="Rita's Cakes & More Charity Outreach — sharing sweetness, dignity and hope with the community.">
+  <style>
+    :root{
+      --cream:#fffaf4; --rose:#b76e79; --rose-dark:#8f4e59; --gold:#c89b5b;
+      --ink:#292321; --muted:#756b67; --white:#fff; --line:#eadfd8;
+      --shadow:0 20px 60px rgba(50,35,28,.10); --radius:24px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92%);margin:auto}
+    nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,250,244,.90);backdrop-filter:blur(14px);border-bottom:1px solid rgba(234,223,216,.7)}
+    .nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:white;font-family:Georgia,serif;font-size:22px}
+    .brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+    .links{display:flex;gap:26px;font-size:14px;font-weight:650}
+    .links a:hover{color:var(--rose-dark)}
+    .nav-cta,.btn{background:var(--rose);color:white;padding:12px 20px;border-radius:999px;font-weight:750;border:0;cursor:pointer;display:inline-block}
+    .nav-cta:hover,.btn:hover{background:var(--rose-dark)}
+    .hero{padding:150px 0 90px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#f4ddd8;right:-180px;top:90px;opacity:.65}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center;position:relative}
+    .eyebrow{color:var(--rose-dark);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:15px}
+    h1{font-family:Georgia,serif;font-size:clamp(46px,6vw,76px);line-height:1.03;letter-spacing:-.04em;margin-bottom:22px}
+    h1 em{color:var(--rose);font-style:normal}
+    .hero p{font-size:18px;color:var(--muted);max-width:610px;margin-bottom:30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn.secondary{background:transparent;color:var(--rose-dark);border:1px solid var(--rose)}
+    .hero-card{background:white;padding:12px;border-radius:32px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
+    .photo{height:520px;border-radius:25px;background:
+      linear-gradient(135deg,rgba(183,110,121,.18),rgba(200,155,91,.18)),
+      url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85') center/cover}
+    .badge{position:absolute;right:15px;bottom:-25px;background:var(--white);padding:18px 22px;border-radius:18px;box-shadow:var(--shadow);max-width:240px}
+    .badge strong{display:block;font-family:Georgia,serif;font-size:22px}
+    section{padding:92px 0}
+    .section-head{max-width:700px;margin-bottom:42px}
+    .section-head h2{font-family:Georgia,serif;font-size:44px;line-height:1.1;margin-bottom:12px}
+    .section-head p{color:var(--muted)}
+    .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .story-img{min-height:440px;border-radius:28px;background:
+      linear-gradient(rgba(30,20,18,.08),rgba(30,20,18,.08)),
+      url('https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1100&q=85') center/cover;box-shadow:var(--shadow)}
+    .story-copy h3{font-family:Georgia,serif;font-size:35px;margin-bottom:18px}
+    .story-copy p{color:var(--muted);margin-bottom:16px}
+    .quote{border-left:4px solid var(--gold);padding:15px 20px;background:#fff4e9;border-radius:0 14px 14px 0;margin-top:25px;font-family:Georgia,serif;font-size:20px}
+    .event{background:#2f2725;color:white}
+    .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+    .event-card{border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:30px;background:rgba(255,255,255,.06)}
+    .event-card h3{font-family:Georgia,serif;font-size:30px;margin-bottom:20px}
+    .details{display:grid;gap:15px}
+    .detail{display:flex;gap:15px;align-items:flex-start}
+    .icon{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.10);display:grid;place-items:center;flex:none}
+    .detail span{color:#cfc4bf;font-size:13px;display:block}
+    .detail strong{font-size:16px}
+    .impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .impact-card{background:white;border:1px solid var(--line);padding:30px;border-radius:22px;box-shadow:0 10px 35px rgba(50,35,28,.05)}
+    .impact-card .num{font-family:Georgia,serif;color:var(--rose);font-size:40px}
+    .impact-card h3{margin:8px 0}
+    .impact-card p{color:var(--muted);font-size:14px}
+    .support{background:#f5e7e2}
+    .support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .support-card{background:white;border-radius:22px;padding:30px;text-align:center}
+    .support-card h3{font-family:Georgia,serif;font-size:25px;margin:12px 0 8px}
+    .support-card p{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .program{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .program-item{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:20px}
+    .time{color:var(--rose-dark);font-weight:800;min-width:92px}
+    .program-item strong{display:block}
+    .program-item span{color:var(--muted);font-size:14px}
+    .contact{background:#fff}
+    .contact-box{background:var(--rose-dark);color:white;border-radius:30px;padding:50px;display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:center}
+    .contact-box h2{font-family:Georgia,serif;font-size:42px;line-height:1.1;margin-bottom:15px}
+    .contact-box p{color:#f2dddd}
+    .contact-list{display:grid;gap:14px}
+    .contact-list a{padding:15px 18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.06)}
+    footer{background:#211c1a;color:#cfc4bf;padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    footer strong{color:white}
+    @media(max-width:850px){
+      .links{display:none}.hero-grid,.story,.event-grid,.program,.contact-box{grid-template-columns:1fr}
+      .hero{padding-top:125px}.photo{height:420px}.impact-grid,.support-grid{grid-template-columns:1fr}
+      .contact-box{padding:32px}.section-head h2{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <div class="brand-mark">R</div>
+        <div>Rita's Cakes & More<small>Charity Outreach</small></div>
+      </a>
+      <div class="links">
+        <a href="#about">About</a><a href="#event">Event</a><a href="#impact">Impact</a><a href="#program">Programme</a><a href="#support">Support</a>
+      </div>
+      <a class="nav-cta" href="#support">Get Involved</a>
+    </div>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Rita's Cakes & More presents</div>
+          <h1>Sweetness with a <em>purpose.</em></h1>
+          <p>A special charity outreach created to share care, dignity, joy and hope with people in our community. Every act of support helps us make the day a little brighter.</p>
+          <div class="actions">
+            <a class="btn" href="#support">Support the Outreach</a>
+            <a class="btn secondary" href="#event">View Event Details</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="photo" role="img" aria-label="Cake and charity celebration"></div>
+          <div class="badge"><strong>21 August 2026</strong>Join us as we turn a celebration into an opportunity to give back.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container story">
+        <div class="story-img"></div>
+        <div class="story-copy">
+          <div class="eyebrow">Why we are doing this</div>
+          <h3>More than cakes. It's about people.</h3>
+          <p>Rita's Cakes & More believes that a business can be a source of joy beyond its products. This outreach is a heartfelt initiative to extend kindness to people who deserve to feel seen, valued and remembered.</p>
+          <p>Through this project, we want to bring together customers, friends, families and generous partners to create a meaningful day of service and connection.</p>
+          <div class="quote">“When we share what we have, we create room for hope.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="event" class="event">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Mark your calendar</div>
+          <h2>Charity Outreach Day</h2>
+          <p>Come with an open heart. Leave knowing that your presence helped make a difference.</p>
+        </div>
+        <div class="event-grid">
+          <div class="event-card">
+            <h3>Event Details</h3>
+            <div class="details">
+              <div class="detail"><div class="icon">📅</div><div><span>Date</span><strong>Friday, 21 August 2026</strong></div></div>
+              <div class="detail"><div class="icon">⏰</div><div><span>Time</span><strong>10:00 AM</strong></div></div>
+              <div class="detail"><div class="icon">📍</div><div><span>Location</span><strong>Venue to be announced</strong></div></div>
+              <div class="detail"><div class="icon">🤍</div><div><span>Hosted by</span><strong>Rita's Cakes & More</strong></div></div>
+            </div>
+          </div>
+          <div class="event-card">
+            <h3>What to Expect</h3>
+            <div class="details">
+              <div class="detail"><div class="icon">🎁</div><div><strong>Giving & sharing</strong><span>Thoughtful donations and support for beneficiaries.</span></div></div>
+              <div class="detail"><div class="icon">🍰</div><div><strong>Sweet moments</strong><span>Cakes, treats and joyful interactions.</span></div></div>
+              <div class="detail"><div class="icon">🎤</div><div><strong>Celebration</strong><span>Warm words, music, activities and community connection.</span></div></div>
+              <div class="detail"><div class="icon">📸</div><div><strong>Memories</strong><span>Capturing moments that inspire continued giving.</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our intention</div>
+          <h2>Small acts. Meaningful impact.</h2>
+          <p>Our impact targets can be updated as donations and confirmed beneficiary numbers come in.</p>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card"><div class="num">01</div><h3>Care</h3><p>Provide practical support and thoughtful items to people in need.</p></div>
+          <div class="impact-card"><div class="num">02</div><h3>Dignity</h3><p>Create an experience where every beneficiary feels respected and celebrated.</p></div>
+          <div class="impact-card"><div class="num">03</div><h3>Community</h3><p>Bring generous people together around a simple message: we can give back.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Event flow</div>
+          <h2>Programme at a glance</h2>
+          <p>The detailed MC programme can be inserted here and updated without redesigning the website.</p>
+        </div>
+        <div class="program">
+          <div>
+            <div class="program-item"><div class="time">10:00</div><div><strong>Arrival & Welcome</strong><span>Guest reception and registration.</span></div></div>
+            <div class="program-item"><div class="time">10:30</div><div><strong>Opening</strong><span>Welcome remarks and introduction to the outreach.</span></div></div>
+            <div class="program-item"><div class="time">11:00</div><div><strong>Outreach Activities</strong><span>Distribution, engagement and community activities.</span></div></div>
+          </div>
+          <div>
+            <div class="program-item"><div class="time">12:00</div><div><strong>Refreshments & Cake Moment</strong><span>A sweet moment shared together.</span></div></div>
+            <div class="program-item"><div class="time">12:30</div><div><strong>Appreciation</strong><span>Recognition of volunteers, donors and partners.</span></div></div>
+            <div class="program-item"><div class="time">13:00</div><div><strong>Closing</strong><span>Closing remarks, photographs and farewell.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="support">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Be part of the story</div>
+          <h2>There are many ways to help.</h2>
+          <p>Whether you contribute resources, time or simply spread the word, your support matters.</p>
+        </div>
+        <div class="support-grid">
+          <div class="support-card"><div style="font-size:38px">💝</div><h3>Donate</h3><p>Support the outreach with financial or in-kind contributions.</p><a class="btn" href="#contact">I Want to Donate</a></div>
+          <div class="support-card"><div style="font-size:38px">🙌</div><h3>Volunteer</h3><p>Join the team and help us coordinate a beautiful day of service.</p><a class="btn" href="#contact">Volunteer</a></div>
+          <div class="support-card"><div style="font-size:38px">📣</div><h3>Share</h3><p>Tell your friends, family and network about the outreach.</p><a class="btn" href="#contact">Spread the Word</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow" style="color:#f0c5ca">Let's make a difference</div>
+            <h2>Ready to support Rita's Cakes & More?</h2>
+            <p>Replace the contact details below with the official WhatsApp number, email and social handles before publishing.</p>
+          </div>
+          <div class="contact-list">
+            <a href="https://wa.me/" target="_blank">💬 WhatsApp — Add number</a>
+            <a href="mailto:hello@ritascakes.com">✉️ Email — Add official email</a>
+            <a href="#">📱 Instagram — Add official handle</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Rita's Cakes & More</strong><br>Charity Outreach 2026</div>
+      <div>Made with love • Sweetness with a purpose.</div>
+    </div>
+  </footer>
+</body>
+</html>
